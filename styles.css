@@ -525,7 +525,7 @@ body {
 
 .project-row {
   display: grid;
-  grid-template-columns: 2fr 1fr;
+  grid-template-columns: 1fr 2fr;
   gap: 1.75rem;
   align-items: center;
   background: var(--surface);
@@ -536,6 +536,14 @@ body {
   transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
 }
 
+.project-row .project-info {
+  order: 1;
+}
+
+.project-row .project-media {
+  order: 2;
+}
+
 .project-row:hover {
   transform: translateY(-3px);
   box-shadow: var(--shadow-md);
@@ -543,15 +551,15 @@ body {
 }
 
 .project-row.reverse {
-  grid-template-columns: 1fr 2fr;
+  grid-template-columns: 2fr 1fr;
 }
 
 .project-row.reverse .project-media {
-  order: 2;
+  order: 1;
 }
 
 .project-row.reverse .project-info {
-  order: 1;
+  order: 2;
 }
 
 .project-row.extra-project {

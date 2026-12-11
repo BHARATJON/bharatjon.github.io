@@ -22,34 +22,28 @@ if (navToggle && navLinks) {
   });
 }
 
-// Project category filtering (preserves 01. Web -> 02. Python -> 03. App order)
-const filterButtons = document.querySelectorAll('.filter-btn');
-const projectGroups = document.querySelectorAll('.project-group');
+// Show All / Show Less toggle for 17 projects
+const projectsColumn = document.getElementById('projectsColumn');
+const toggleBtn = document.getElementById('toggleProjectsBtn');
 
-filterButtons.forEach((btn) => {
-  btn.addEventListener('click', () => {
-    const filter = btn.dataset.filter;
+if (projectsColumn && toggleBtn) {
+  toggleBtn.addEventListener('click', () => {
+    const isExpanded = projectsColumn.classList.toggle('expanded');
+    toggleBtn.setAttribute('aria-expanded', String(isExpanded));
+    toggleBtn.textContent = isExpanded
+      ? 'Show Less'
+      : 'Show All 17 Projects (11 More)';
 
-    filterButtons.forEach((b) => {
-      b.classList.remove('active');
-      b.setAttribute('aria-selected', 'false');
-    });
-    btn.classList.add('active');
-    btn.setAttribute('aria-selected', 'true');
-
-    projectGroups.forEach((group) => {
-      const category = group.dataset.category;
-      if (filter === 'all' || filter === category) {
-        group.classList.remove('hidden');
-      } else {
-        group.classList.add('hidden');
-      }
-    });
+    if (isExpanded) {
+      projectsColumn.querySelectorAll('.extra-project').forEach((el) => {
+        el.classList.add('visible');
+      });
+    }
   });
-});
+}
 
 // Scroll reveal observer
-const revealElements = document.querySelectorAll('.reveal');
+const revealElements = document.querySelectorAll('.reveal, .reveal-left, .reveal-right');
 if ('IntersectionObserver' in window) {
   const observer = new IntersectionObserver(
     (entries) => {
@@ -60,7 +54,7 @@ if ('IntersectionObserver' in window) {
         }
       });
     },
-    { threshold: 0.12, rootMargin: '0px 0px -30px 0px' }
+    { threshold: 0.1, rootMargin: '0px 0px -25px 0px' }
   );
 
   revealElements.forEach((el) => observer.observe(el));
